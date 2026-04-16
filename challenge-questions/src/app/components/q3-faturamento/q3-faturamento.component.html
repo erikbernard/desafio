@@ -1,0 +1,25 @@
+<div class="challenge-card fade-in">
+  <h3>Análise de Faturamento Diário</h3>
+  <p>Os dados abaixo foram gerados aleatoriamente para simular o JSON do ano, incluindo finais de semana (faturamento = 0). Eles serão enviados à API C#.</p>
+  
+  <div class="actions">
+    <button class="btn-primary" (click)="gerarEProcessarFaturamento()">Gerar Dados e Calcular na API</button>
+  </div>
+
+  @if (faturamentoResultados()) {
+    <div class="dashboard-grid fade-in">
+      <div class="dash-card">
+        <h5>Menor Faturamento (Dia Útil)</h5>
+        <span class="dash-value min">{{ faturamentoResultados()?.menorFaturamento | currency:'BRL' }}</span>
+      </div>
+      <div class="dash-card">
+        <h5>Maior Faturamento</h5>
+        <span class="dash-value max">{{ faturamentoResultados()?.maiorFaturamento | currency:'BRL' }}</span>
+      </div>
+      <div class="dash-card">
+        <h5>Dias Acima da Média</h5>
+        <span class="dash-value avg">{{ faturamentoResultados()?.diasAcimaDaMedia }} dias</span>
+      </div>
+    </div>
+  }
+</div>

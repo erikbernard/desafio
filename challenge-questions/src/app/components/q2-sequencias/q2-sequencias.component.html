@@ -1,0 +1,20 @@
+<div class="challenge-card fade-in">
+  <h3>Descubra a lógica e complete o próximo elemento</h3>
+  <p>Clique nas opções para revelar a resposta e a lógica utilizada.</p>
+
+  <div class="sequence-grid">
+    @for (seq of secuencias(); track seq.letra; let i = $index) {
+    <div class="sequence-item" (click)="revelarSeq(i)" [class.revealed]="seq.revelado">
+      <span class="letra">{{ seq.letra }}</span>
+      <span class="numeros">{{ seq.valores }}</span>
+      <span class="resposta" [class.hidden]="!seq.revelado">
+        {{ seq.proximo }}
+      </span>
+      @if (seq.revelado) {
+      <div class="explicacao fade-in">{{ seq.explicacao }}</div>
+      }
+    </div>
+    }
+  </div>
+  <button class="btn-secondary mt-2" (click)="revelarTodasSeq()">Revelar Todas</button>
+</div>

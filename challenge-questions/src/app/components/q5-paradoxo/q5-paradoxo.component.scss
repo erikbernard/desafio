@@ -1,0 +1,53 @@
+.road-container {
+  background: #222;
+  border-radius: 12px;
+  padding: 40px 20px;
+  position: relative;
+  margin: 20px 0;
+  overflow: hidden;
+  
+  .city {
+    position: absolute; top: 10px; font-weight: bold; font-size: 0.9rem;
+    &.left { left: 20px; color: var(--info); }
+    &.right { right: 20px; color: var(--success); }
+  }
+  
+  .road {
+    height: 60px;
+    border-top: 2px dashed #666;
+    border-bottom: 2px dashed #666;
+    position: relative;
+    display: flex;
+    align-items: center;
+    
+    .car, .truck {
+      position: absolute;
+      font-size: 2rem;
+      transition: left 2s ease-in-out;
+    }
+    
+    .car { 
+      left: 0; top: -15px; 
+      &.drive { left: 45%; }
+    }
+    
+    .truck { 
+      left: calc(100% - 40px); top: 15px; transform: scaleX(-1); 
+      &.drive { left: 45%; }
+    }
+
+    .meeting-point {
+      position: absolute;
+      left: 45%;
+      top: 50px;
+      color: #fbbf24;
+      font-weight: bold;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateX(-20%);
+      transition: opacity 0.5s 2s;
+      
+      &.show { opacity: 1; }
+    }
+  }
+}

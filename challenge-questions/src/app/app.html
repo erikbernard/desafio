@@ -1,0 +1,49 @@
+<div class="app-container">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Desafio <span>Perguntas</span></h1>
+    </div>
+    <nav class="nav-menu">
+      @for (menu of menus; track menu.id) {
+      <button class="nav-item" [class.active]="activeTab() === menu.id" (click)="activeTab.set(menu.id)">
+        <span class="nav-icon">{{ menu.icon }}</span>
+        <span class="nav-text">{{ menu.title }}</span>
+      </button>
+      }
+    </nav>
+    <div class="profile">
+      <img src="favicon.ico" alt="Logo">
+
+      <p>Erik B. Silva</p>
+      <div class="social-links">
+        <a href="https://github.com/erikbernard" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/erik-bernardo-63a208155" target="_blank"
+          rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="content-header">
+      <h2>{{ currentMenuTitle() }}</h2>
+    </header>
+
+    <div class="card-container">
+      @if (activeTab() === Tab.Soma) {
+      <app-q1-soma></app-q1-soma>
+      }
+      @if (activeTab() === Tab.Sequencias) {
+      <app-q2-sequencias></app-q2-sequencias>
+      }
+      @if (activeTab() === Tab.Faturamento) {
+      <app-q3-faturamento></app-q3-faturamento>
+      }
+      @if (activeTab() === Tab.BancoDados) {
+      <app-q4-banco-dados></app-q4-banco-dados>
+      }
+      @if (activeTab() === Tab.ParadoxoCarro) {
+      <app-q5-paradoxo></app-q5-paradoxo>
+      }
+    </div>
+  </main>
+</div>

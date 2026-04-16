@@ -1,0 +1,56 @@
+<div class="challenge-card fade-in">
+  <h3>O Paradoxo do Cruzamento</h3>
+  <p>Carro (Ribeirão Preto &rarr; Barretos, 90km/h com 3 pedágios de 5min de atraso)<br>Caminhão (Barretos &rarr; Ribeirão Preto, 80km/h, sem paradas)</p>
+  
+  <div class="road-container">
+    <div class="city left">Ribeirão Preto (km 0)</div>
+    <div class="road">
+      <div class="car" [class.drive]="q5Animado()">🚗</div>
+      <div class="truck" [class.drive]="q5Animado()">🚚</div>
+      <div class="meeting-point" [class.show]="q5Animado()">💥 Ponto de Cruzamento (~55,6km)</div>
+    </div>
+    <div class="city right">Barretos (km 125)</div>
+  </div>
+
+  <div class="actions action-flex">
+    <button class="btn-primary" (click)="animarQ5()">Exibir Resposta Lógica</button>
+    <button class="btn-secondary" (click)="mostrarCalculoQ5()">Ver Cálculo Matemático</button>
+  </div>
+
+  @if (q5Animado()) {
+    <div class="result-panel highlight-info fade-in">
+      <h4>Resposta Lógica: Estarão à mesma distância.</h4>
+      <p><strong>Por quê?</strong> A resposta direta é uma "pegadinha". No exato momento em que os dois veículos se cruzam (passam um pelo outro), eles estão no <strong>mesmo ponto físico do espaço na rodovia</strong>. Portanto, a distância deles até a cidade de Ribeirão Preto (ou qualquer outra cidade) é exatamente a mesma.</p>
+    </div>
+  }
+
+  @if (q5Calculo()) {
+    <div class="result-panel highlight-success fade-in mt-2">
+      <h4>Demonstração do Ponto de Encontro (M.R.U)</h4>
+      <p>Abaixo está o cálculo exato modelando o tempo em movimento do carro (descontando o tempo parado nos pedágios):</p>
+      
+      <div class="code-block math-block">
+        <code>
+          <span class="comment">// 1. Definindo o tempo (t) em horas até o encontro</span><br>
+          Atraso total do carro = 3 pedágios * 5 min = 15 min = <span class="string">0,25h</span><br>
+          Tempo decorrido da viagem do caminhão = <span class="keyword">t</span><br>
+          Tempo em movimento do carro = <span class="keyword">(t - 0,25)</span><br>
+          <br>
+          <span class="comment">// 2. Equação de encontro (Soma das distâncias = 125km)</span><br>
+          Distância Carro + Distância Caminhão = 125<br>
+          <span class="keyword">90 * (t - 0,25)</span> + <span class="keyword">80 * t</span> = 125<br>
+          90t - 22,5 + 80t = 125<br>
+          170t = 147,5<br>
+          t = 147,5 / 170 &asymp; <span class="string">0,8676h</span> (aprox. 52 minutos)<br>
+          <br>
+          <span class="comment">// 3. Posição do cruzamento a partir de Ribeirão Preto</span><br>
+          Distância do carro = Velocidade * Tempo em movimento<br>
+          x = 90 * (0,8676 - 0,25)<br>
+          x = 90 * 0,6176<br>
+          <b>x &asymp; 55,6 km</b>
+        </code>
+      </div>
+      <p class="mt-2"><strong>Conclusão Matemática:</strong> Os veículos se cruzam a aproximadamente <strong>55,6 km</strong> de Ribeirão Preto. E, estando ambos no mesmo ponto físico, obviamente estão à mesma distância da cidade de origem.</p>
+    </div>
+  }
+</div>

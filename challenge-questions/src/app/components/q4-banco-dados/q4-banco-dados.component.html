@@ -1,0 +1,49 @@
+<div class="challenge-card fade-in">
+  <h3>Modelagem de Banco de Dados</h3>
+  
+  <div class="db-section">
+    <h4>1. Modelo Entidade-Relacionamento (Lógico)</h4>
+    <div class="erd-diagram">
+      <div class="table-box">
+        <div class="tb-header">Estado</div>
+        <div class="tb-row pk"><strong>Id (PK)</strong></div>
+        <div class="tb-row">Sigla</div>
+        <div class="tb-row">Nome</div>
+      </div>
+      <div class="relation-arrow">&larr; 1:N &rarr;</div>
+      <div class="table-box">
+        <div class="tb-header">Cliente</div>
+        <div class="tb-row pk"><strong>Id (PK)</strong></div>
+        <div class="tb-row">RazaoSocial</div>
+        <div class="tb-row fk">EstadoId (FK)</div>
+      </div>
+      <div class="relation-arrow">&larr; 1:N &rarr;</div>
+      <div class="table-box">
+        <div class="tb-header">Telefone</div>
+        <div class="tb-row pk"><strong>Id (PK)</strong></div>
+        <div class="tb-row">Numero</div>
+        <div class="tb-row fk">ClienteId (FK)</div>
+        <div class="tb-row fk">TipoTelefoneId (FK)</div>
+      </div>
+      <div class="relation-arrow">&larr; N:1 &rarr;</div>
+      <div class="table-box">
+        <div class="tb-header">TipoTelefone</div>
+        <div class="tb-row pk"><strong>Id (PK)</strong></div>
+        <div class="tb-row">Descricao</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="db-section mt-2">
+    <h4>2. Query SQL (Clientes de SP)</h4>
+    <div class="code-block sql">
+      <code>
+        <span class="keyword">SELECT</span> c.Id, c.RazaoSocial, t.Numero <br>
+        <span class="keyword">FROM</span> Cliente c<br>
+        <span class="keyword">INNER JOIN</span> Estado e <span class="keyword">ON</span> c.EstadoId = e.Id<br>
+        <span class="keyword">LEFT JOIN</span> Telefone t <span class="keyword">ON</span> t.ClienteId = c.Id<br>
+        <span class="keyword">WHERE</span> e.Sigla = <span class="string">'SP'</span>;
+      </code>
+    </div>
+  </div>
+</div>

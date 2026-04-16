@@ -1,0 +1,22 @@
+<div class="challenge-card fade-in">
+  <h3>Observe o trecho de código e descubra o valor de SOMA</h3>
+  <div class="code-block">
+    <code>
+      int INDICE = 12, SOMA = 0, K = 1;<br>
+      enquanto K &lt; INDICE faça<br>
+      &#123; K = K + 1; SOMA = SOMA + K; &#125;<br>
+      imprimir(SOMA);
+    </code>
+  </div>
+  
+  <div class="actions">
+    <button class="btn-primary" (click)="executarQ1()">Processar Algoritmo na API</button>
+  </div>
+
+  @if (q1Result() !== null) {
+    <div class="result-panel highlight-success fade-in">
+      <h4>Resultado Final: {{ q1Result() }}</h4>
+      <p><strong>Explicação API:</strong> O laço itera de K=2 até K=12 no backend .NET e nos retorna o valor acumulado.</p>
+    </div>
+  }
+</div>

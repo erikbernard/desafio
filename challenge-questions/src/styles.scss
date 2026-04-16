@@ -1,0 +1,109 @@
+:root {
+  --bg-dark: #0f172a;
+  --bg-panel: #1e293b;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --secondary: #475569;
+  --secondary-hover: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --success: #10b981;
+  --info: #0ea5e9;
+  --danger: #ef4444;
+  --border: #334155;
+  --radius: 12px;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+}
+
+.challenge-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+
+  h3 { margin-bottom: 12px; color: var(--primary); }
+  p { color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; }
+}
+
+.actions { margin-top: 24px; margin-bottom: 24px; }
+.action-flex { display: flex; gap: 12px; flex-wrap: wrap; }
+.mt-2 { margin-top: 24px; }
+
+button {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-primary { 
+  background-color: var(--primary); 
+  color: white; 
+  &:hover { background-color: var(--primary-hover); }
+}
+
+.btn-secondary { 
+  background-color: var(--secondary); 
+  color: white; 
+  border: 1px solid #64748b; 
+  &:hover { background-color: var(--secondary-hover); }
+}
+
+.code-block {
+  background-color: #000;
+  padding: 16px;
+  border-radius: 8px;
+  font-family: monospace;
+  color: #a78bfa;
+  line-height: 1.5;
+  border: 1px solid #333;
+  
+  &.sql { 
+    color: #e2e8f0; 
+    .keyword { color: #f472b6; font-weight: bold; }
+    .string { color: #34d399; }
+  }
+  
+  &.math-block { 
+    color: #e2e8f0; 
+    font-size: 0.95rem; 
+    .comment { color: #64748b; font-style: italic; }
+    .keyword { color: #38bdf8; font-weight: bold; }
+    .string { color: #f472b6; }
+    b { color: #10b981; font-size: 1.1rem;}
+  }
+}
+
+.result-panel {
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 24px;
+  border-left: 4px solid transparent;
+  
+  h4 { margin-bottom: 8px; font-size: 1.1rem; }
+  
+  &.highlight-success { 
+    background-color: rgba(16, 185, 129, 0.1); 
+    border-color: var(--success); 
+  }
+  &.highlight-info { 
+    background-color: rgba(14, 165, 233, 0.1); 
+    border-color: var(--info); 
+  }
+}
+
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
