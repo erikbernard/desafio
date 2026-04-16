@@ -1,0 +1,12 @@
+@Desafio.Backend_HostAddress = http://localhost:5051
+
+GET {{Desafio.Backend_HostAddress}}/api/Desafio/q1-soma/
+Accept: application/json
+
+###
+
+
+POST {{Desafio.Backend_HostAddress}}/api/Desafio/q3-faturamento
+Accept: application/json
+
+###
