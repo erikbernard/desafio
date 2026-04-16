@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # Container do Backend (.NET 9.0)
+  backend:
+    build:
+      context: ./Desafio.Backend
+      dockerfile: Dockerfile
+    ports:
+      - "5051:8080" # Mapeia a porta default requisitada para uso local
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    restart: unless-stopped
+
+  # Container do Frontend (Angular 18)
+  frontend:
+    build:
+      context: ./challenge-questions
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80" # Nginx expõe na 80 internamente, e nós usamos 4200 no navegador
+    depends_on:
+      - backend
+    restart: unless-stopped
