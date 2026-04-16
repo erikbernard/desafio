@@ -2,6 +2,12 @@
 
 Este projeto contém a resolução de um Desafio Técnico de programação para backend. Trata-se de uma API RESTful construída com tecnologias modernas da Microsoft, focada em boas práticas, Injeção de Dependência e tratamento de erros.
 
+### Desafios Técnicos Abordados:
+
+
+
+🌐 **Swagger Demo (Produção):** [https://testedesafio.runasp.net/swagger/index.html](https://testedesafio.runasp.net/swagger/index.html)
+
 ## 🚀 Tecnologias Utilizadas e Versões
 
 - **Framework:** .NET 9.0

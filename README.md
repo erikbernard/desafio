@@ -1,11 +1,19 @@
-# Desafio Fullstack (Target)
+# Desafio 
 
-Este é o ecossistema completo ("Monorepo") para o teste de Lógica, Algoritmos e Dashboard utilizando arquitetura baseada em Componentes e Micro-serviços.
+O desafio original (proposto no PDF) consistia na resolução de cinco problemas práticos focados em lógica de programação e algoritmos.
 
-O ecossistema é formado por duas partes (clique para acessar a documentação detalhada de cada projeto):
-- 🌐 **[Frontend (Angular 21 & SCSS)](./challenge-questions/README.md)**
+Entregar apenas pequenos scripts que imprimem o resultado no console seria o básico. Para ir além e demonstrar capacidade técnica aplicável no mercado de trabalho, a solução foi arquitetada integrando duas camadas modernas (Frontend e Backend), simulando um produto real de software:
+
+### 🧩 Como a solução foi abordada?
+- ⚙️ **Backend (.NET 9):** Criamos uma API RESTful que recebe os parâmetros e centraliza as regras de negócio e cálculos das questões originais. Com isso isolamos a lógica. O projeto utiliza Injeção de Dependência, isolamento em rotas *(Controllers)*, e documentação do Swagger para expor endpoints focados nas lógicas do teste.
+
+- 🌐 **Frontend (Angular 21 + SCSS):** Desenvolvemos uma interface *(Single Page Application)*, totalmente reativa. Com uma experiência interativa, o usuário visualiza e interage com as soluções do desafio. O Front-end consome a API `.NET` sob a rede para apresentar os resultados na tela, adotando boas práticas modernas *(ex: Standalone Components, Signals, Observables, etc)*.
+
+
+🌐 **[Frontend (Angular 21 & SCSS)](./challenge-questions/README.md)**
   - 🚀 **Live Demo (Produção):** [https://challenge-questions.vercel.app/](https://challenge-questions.vercel.app/)
-- ⚙️ **[Backend (.NET 9 C# API)](./Desafio.Backend/README.md)** *(Já incluia seu README original de fábrica).*
+
+⚙️ **[Backend (.NET 9 C# API)](./Desafio.Backend/README.md)** *(Já incluia seu README original de fábrica).*
 
 ---
 
